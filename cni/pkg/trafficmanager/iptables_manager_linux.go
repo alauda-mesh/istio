@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-09: downstream changes recorded in alauda/README.md.
+
 package trafficmanager
 
 import (
@@ -102,6 +104,15 @@ func (m *IptablesTrafficManager) DeleteHostRules() {
 	if m.hostIptables != nil {
 		m.hostIptables.DeleteHostRules()
 	}
+}
+
+// EnsureHostRules verifies the host-level iptables rules and re-installs them on drift
+// (idempotent, meant for the periodic reconcile loop)
+func (m *IptablesTrafficManager) EnsureHostRules() (bool, error) {
+	if m.hostIptables == nil {
+		return false, fmt.Errorf("host iptables configurator not available (this is likely a pod-only traffic manager)")
+	}
+	return m.hostIptables.EnsureHostRules()
 }
 
 // ReconcileModeEnabled returns true if reconciliation mode is enabled

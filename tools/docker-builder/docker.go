@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-07-24: skip the default variant of the app images, like distroless.
+
 package main
 
 import (
@@ -227,7 +229,7 @@ func ConstructBakeFile(a Args) (map[string]string, error) {
 			}
 
 			// These images do not actually use distroless even when specified. So skip to avoid extra building
-			if strings.HasPrefix(target, "app_") && variant == DistrolessVariant {
+			if strings.HasPrefix(target, "app_") && (variant == DistrolessVariant || variant == DefaultVariant) {
 				continue
 			}
 			p := filepath.Join(testenv.LocalOut, "dockerx_build", fmt.Sprintf("build.docker.%s", target))

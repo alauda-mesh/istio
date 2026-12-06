@@ -1,0 +1,17 @@
+# Modified by Alauda, 2026-11-12: document downstream compliance changes.
+apiVersion: release-notes/v2
+kind: feature
+area: installation
+releaseNotes:
+  - |
+    Alauda's distribution based on Istio 1.30.4 adds trademark notices to chart
+    descriptions and ControlZ, and replaces upstream logos with the neutral Alauda
+    service mesh icon. ControlZ keeps notices collapsed on screen and includes the
+    full text in print.
+    The operand images carry license notices in /licenses/: Istio's LICENSE and
+    NOTICE, the list of downstream changes (MODIFICATIONS), the licenses of the
+    third-party Go modules linked into the binaries, of Envoy and its dependencies
+    (proxyv2), and of ztunnel and its Rust crates (ztunnel). See alauda/licenses/README.md.
+    Modified upstream files carry a modification notice and are listed in
+    alauda/MODIFICATIONS; existing downstream changes and their cherry-pick commits
+    are listed in alauda/README.md.

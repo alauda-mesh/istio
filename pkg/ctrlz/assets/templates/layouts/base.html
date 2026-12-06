@@ -9,16 +9,8 @@
 
         <title>ControlZ / {{template "title" .}}</title>
 
-        <link rel="shortcut icon" href="/favicons/favicon.ico" >
-        <link rel="apple-touch-icon" href="/favicons/apple-touch-icon-180x180.png" sizes="180x180">
-        <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
-        <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
-        <link rel="icon" type="image/png" href="/favicons/android-36x36.png" sizes="36x36">
-        <link rel="icon" type="image/png" href="/favicons/android-48x48.png" sizes="48x48">
-        <link rel="icon" type="image/png" href="/favicons/android-72x72.png" sizes="72x72">
-        <link rel="icon" type="image/png" href="/favicons/android-96x196.png" sizes="96x196">
-        <link rel="icon" type="image/png" href="/favicons/android-144x144.png" sizes="144x144">
-        <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
+        <!-- Modified by Alauda, 2026-11-09: use the neutral Alauda service-mesh icon. -->
+        <link rel="icon" type="image/svg+xml" href="/favicons/alauda-service-mesh.svg">
 
         <!-- app manifests -->
         <link rel="manifest" href="/manifest.json">
@@ -36,6 +28,14 @@
     <body>
         {{template "header" .}}
         {{template "main" .}}
+        <!-- Modified by Alauda, 2026-11-09: keep the trademark notice on every ControlZ page. -->
+        <footer class="trademark-notices">
+            <details>
+                <summary>Trademark notices / 商标声明</summary>
+                {{template "trademark-notice"}}
+            </details>
+            <div class="trademark-notices-print">{{template "trademark-notice"}}</div>
+        </footer>
 
         <!-- libraries we pull in -->
         <script src="/js/jquery-3.2.1.slim.min.js"></script>
@@ -48,3 +48,8 @@
         <script src="/js/misc.js"></script>
     </body>
 </html>
+
+{{define "trademark-notice"}}
+<p>Istio® is a registered trademark of The Linux Foundation.<br>
+Alauda is an independent vendor. This product is not affiliated with, endorsed by, or sponsored by The Linux Foundation. All trademarks are the property of their respective owners and are used here for identification purposes only.</p>
+{{end}}

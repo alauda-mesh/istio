@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-11-09: downstream configuration.
 apiVersion: v1
 kind: Service
 metadata:
@@ -34,6 +35,15 @@ spec:
       containers:
       - name: helloworld
         image: docker.io/istio/examples-helloworld-v1:1.0
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
         resources:
           requests:
             cpu: "100m"
@@ -63,6 +73,15 @@ spec:
       containers:
       - name: helloworld
         image: docker.io/istio/examples-helloworld-v2:1.0
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
         resources:
           requests:
             cpu: "100m"

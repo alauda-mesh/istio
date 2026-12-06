@@ -1,0 +1,5 @@
+Istio
+
+The Istio source distribution does not include an upstream NOTICE file.
+This file is included in Alauda operand images to document that fact; the
+Apache License 2.0 text is provided in /licenses/LICENSE.

@@ -5,6 +5,8 @@ ARG BASE_DISTRIBUTION=debug
 ARG BASE_VERSION=latest
 ARG ISTIO_BASE_REGISTRY=docker.io/istio
 
+# Modified by Alauda, 2026-11-12: include the license notices (Istio, third-party dependencies) in the operand image.
+
 # The following section is used as base image if BASE_DISTRIBUTION=debug
 FROM ${ISTIO_BASE_REGISTRY}/base:${BASE_VERSION} AS debug
 
@@ -22,6 +24,8 @@ ARG istio_version
 # Install ztunnel.
 ARG TARGETARCH
 COPY ${TARGETARCH:-amd64}/ztunnel /usr/local/bin/ztunnel
+# Assembled by alauda/ci/prepare-licenses.sh
+COPY licenses/ /licenses/
 
 # Environment variable indicating the exact build, for debugging
 ENV ISTIO_META_ISTIO_VERSION=$istio_version

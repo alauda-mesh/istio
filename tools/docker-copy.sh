@@ -14,6 +14,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Alauda, 2026-07-24: overwrite existing files when copying into the build context.
+
 INPUTS=("${@}")
 TARGET_ARCH=${TARGET_ARCH:-amd64}
 DOCKER_WORKING_DIR=${INPUTS[${#INPUTS[@]}-1]}
@@ -88,7 +90,7 @@ function may_copy_into_arch_named_sub_dir() {
     dst+="/${arch}/"
   fi
   mkdir -p "${dst}"
-  cp -rp "${FILE}" "${dst}"
+  cp -rfp "${FILE}" "${dst}"
 
   # Based on type, explicit set permissions. These may differ on host machine due to umask, so always override.
   out="${dst}/$(basename "${FILE}")"

@@ -6,9 +6,10 @@
 
 <a href="https://istio.io/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cncf/artwork/refs/heads/main/projects/istio/icon/color/istio-icon-color.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://github.com/istio/istio/raw/master/logo/istio-bluelogo-whitebackground-unframed.svg">
-      <img title="Istio" height="100" width="100" alt="Istio logo" src="https://github.com/istio/istio/raw/master/logo/istio-bluelogo-whitebackground-unframed.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="logo/alauda-service-mesh.svg">
+      <source media="(prefers-color-scheme: light)" srcset="logo/alauda-service-mesh.svg">
+      <!-- Modified by Alauda, 2026-11-09: use the neutral Alauda service-mesh icon. -->
+      <img title="Alauda Service Mesh" height="100" width="100" alt="Alauda Service Mesh icon" src="logo/alauda-service-mesh.svg">
     </picture>
 </a>
 

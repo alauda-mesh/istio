@@ -1,6 +1,7 @@
 # docker.yaml provides details about each Dockerfile in the repo.
 # Unlike standard Dockerfiles, Istio builds artifacts outside of docker and then copies them to a temp folder;
 # This folder is then passed as the docker context. This avoids complex .dockerignore or large context loads.
+# Modified by Alauda, 2026-11-12: the operand images take their /licenses/ from out/alauda-licenses/<image>/licenses.
 
 # Example image config
 example:
@@ -29,12 +30,17 @@ images:
 - name: proxyv2
   dockerfile: pilot/docker/Dockerfile.proxyv2
   files:
+  # Modified by Alauda, 2026-11-12: license notices assembled by alauda/ci/prepare-licenses.sh.
+  - out/alauda-licenses/proxyv2/licenses
   - tools/packaging/common/envoy_bootstrap.json
   - ${TARGET_OUT_LINUX}/${RELEASE_MODE}/${SIDECAR}
   targets:
   - ${TARGET_OUT_LINUX}/pilot-agent
 - name: pilot
   dockerfile: pilot/docker/Dockerfile.pilot
+  files:
+  # Modified by Alauda, 2026-11-12: license notices assembled by alauda/ci/prepare-licenses.sh.
+  - out/alauda-licenses/pilot/licenses
   targets:
   - ${TARGET_OUT_LINUX}/pilot-discovery
 - name: agentgateway
@@ -47,6 +53,9 @@ images:
 
 - name: install-cni
   dockerfile: cni/deployments/kubernetes/Dockerfile.install-cni
+  files:
+  # Modified by Alauda, 2026-11-12: license notices assembled by alauda/ci/prepare-licenses.sh.
+  - out/alauda-licenses/install-cni/licenses
   targets:
   - ${TARGET_OUT_LINUX}/istio-cni
   - ${TARGET_OUT_LINUX}/install-cni
@@ -54,6 +63,8 @@ images:
 - name: ztunnel
   dockerfile: pilot/docker/Dockerfile.ztunnel
   files:
+  # Modified by Alauda, 2026-11-12: license notices assembled by alauda/ci/prepare-licenses.sh.
+  - out/alauda-licenses/ztunnel/licenses
   - ${TARGET_OUT_LINUX}/ztunnel # TODO "${RELEASE_MODE}" to allow separate debug builds
 
   # Test images

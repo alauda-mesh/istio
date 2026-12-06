@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-09: downstream changes recorded in alauda/README.md.
+
 package nodeagent
 
 import (
 	"net/netip"
+	"time"
 
 	"istio.io/istio/cni/pkg/util"
 	"istio.io/istio/pkg/config/constants"
@@ -63,6 +66,9 @@ type AmbientArgs struct {
 	DNSCapture                 bool
 	EnableIPv6                 bool
 	ReconcilePodRulesOnStartup bool
+	// ReconcileHostRulesInterval is the interval of the periodic runtime reconciliation
+	// of the host-level health check rules, <= 0 disables it (istio/istio#60607)
+	ReconcileHostRulesInterval time.Duration
 	NativeNftables             bool
 	ForceIptablesBinary        string
 }

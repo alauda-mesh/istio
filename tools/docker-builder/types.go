@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-07-24: the default variant is an alias for distroless.
+
 package main
 
 import (
@@ -159,9 +161,9 @@ func (p BuildPlan) Find(n string) *ImagePlan {
 // If both DebugVariant and DefaultVariant are built, there will be a single build but multiple tags
 const (
 	// PrimaryVariant is the variant that DefaultVariant actually builds
-	PrimaryVariant = DebugVariant
+	PrimaryVariant = DistrolessVariant
 
-	DefaultVariant    = "default"
+	DefaultVariant    = "default" // default is an alias for distroless now
 	DebugVariant      = "debug"
 	DistrolessVariant = "distroless"
 )

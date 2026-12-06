@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-09: downstream changes recorded in alauda/README.md.
+
 package trafficmanager
 
 import (
@@ -85,6 +87,15 @@ func (m *NftablesTrafficManager) DeleteHostRules() {
 	if m.hostNftables != nil {
 		m.hostNftables.DeleteHostRules()
 	}
+}
+
+// EnsureHostRules verifies the host-level nftables rules and re-installs them on drift
+// (idempotent, meant for the periodic reconcile loop)
+func (m *NftablesTrafficManager) EnsureHostRules() (bool, error) {
+	if m.hostNftables == nil {
+		return false, fmt.Errorf("host nftables configurator not available (this is likely a pod-only traffic manager)")
+	}
+	return m.hostNftables.EnsureHostRules()
 }
 
 // ReconcileModeEnabled returns true if reconciliation mode is enabled

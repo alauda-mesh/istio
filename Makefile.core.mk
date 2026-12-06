@@ -12,6 +12,8 @@
 ## See the License for the specific language governing permissions and
 ## limitations under the License.
 
+# Modified by Alauda, 2026-07-24: append EXTRA_RELEASE_LDFLAGS to the release linker flags.
+
 # Our build tools, post jammy, breaks old versions of docker.
 # These old versions are surprisingly common, so build in a check here
 define warning
@@ -198,11 +200,13 @@ format: fmt ## Auto formats all code. This should be run before sending a PR.
 
 fmt: format-go format-python tidy-go
 
+EXTRA_RELEASE_LDFLAGS ?=
+
 ifeq ($(DEBUG),1)
 # gobuild script uses custom linker flag to set the variables.
 RELEASE_LDFLAGS=''
 else
-RELEASE_LDFLAGS='-extldflags -static -s -w'
+RELEASE_LDFLAGS='$(EXTRA_RELEASE_LDFLAGS) -extldflags -static -s -w'
 endif
 
 # List of all binaries to build

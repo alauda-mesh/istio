@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-09: downstream changes recorded in alauda/README.md.
+
 package validation_test
 
 import (
@@ -286,6 +288,15 @@ cni:
   ambient:
     enabled: true
     reconcileIptablesOnStartup: true
+`,
+		},
+		{
+			desc: "CNIReconcileHostRulesInterval",
+			yamlStr: `
+cni:
+  ambient:
+    enabled: true
+    reconcileHostRulesInterval: "30s"
 `,
 		},
 		{

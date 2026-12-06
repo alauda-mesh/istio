@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-09: downstream changes recorded in alauda/README.md.
+
 package nodeagent
 
 import (
@@ -165,11 +167,12 @@ func initMeshDataplane(client kube.Client, args AmbientArgs) (_ *meshDataplane, 
 	netServer := newNetServer(ztunnelServer, podNsMap, podTrafficManager, podNetns)
 
 	return &meshDataplane{
-		kubeClient:         client.Kube(),
-		netServer:          netServer,
-		hostTrafficManager: hostTrafficManager,
-		hostAddrSet:        setManager,
-		hostProbeRoutes:    probeRoutes,
+		kubeClient:                 client.Kube(),
+		netServer:                  netServer,
+		hostTrafficManager:         hostTrafficManager,
+		hostAddrSet:                setManager,
+		hostProbeRoutes:            probeRoutes,
+		hostRulesReconcileInterval: args.ReconcileHostRulesInterval,
 	}, nil
 }
 
