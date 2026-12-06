@@ -63,6 +63,10 @@ func RunCrane(ctx context.Context, a Args) error {
 	builds := []builder.BuildSpec{}
 	bases := sets.New[string]()
 	for _, v := range a.Variants {
+		if v == DefaultVariant && hasDoubleDefault {
+			// 同 docker.go：无后缀的 tag 由 PrimaryVariant 的构建一并打上，这里再构建一次会推出不同的镜像互相覆盖
+			continue
+		}
 		for _, t := range a.Targets {
 			b := builder.BuildSpec{
 				Name:  t,
