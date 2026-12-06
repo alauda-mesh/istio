@@ -1,17 +1,16 @@
 {
-    "name": "Istio Controlz",
+    "x-alauda-modified": "Modified by Alauda, 2026-11-09",
+    "name": "Istio ControlZ",
     "short_name": "Controlz",
     "icons": [
         {
-            "src": "favicons/pwa-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
+            "src": "favicons/alauda-service-mesh.svg",
+            "type": "image/svg+xml"
         },
 
         {
-            "src": "favicons/pwa-512x512.png",
-            "sizes": "512x512",
-            "type": "image/png"
+            "src": "favicons/alauda-service-mesh.svg",
+            "type": "image/svg+xml"
         }
     ],
     "theme_color": "#466BB0",

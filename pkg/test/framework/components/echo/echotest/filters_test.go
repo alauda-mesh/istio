@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: backport upstream istio/istio#62164 (fix go vet format errors reported with the go 1.26 directive).
+
 package echotest_test
 
 import (
@@ -331,7 +333,7 @@ func TestRun(t *testing.T) {
 				testTopology := map[string]map[string]int{}
 				tt.run(t, testTopology)
 				if diff := cmp.Diff(testTopology, tt.expect); diff != "" {
-					t.Errorf(diff)
+					t.Error(diff)
 				}
 			})
 		}

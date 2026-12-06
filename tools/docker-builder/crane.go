@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-01: skip the default variant when it is collapsed into the primary one.
+
 package main
 
 import (

@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 # Copyright Istio Authors
 #
 #   Licensed under the Apache License, Version 2.0 (the "License");
@@ -52,7 +53,7 @@ spec:
     spec:
       containers:
       - name: details
-        image: registry.istio.io/release/examples-bookinfo-details-v1:1.20.3
+        image: docker.io/istio/examples-bookinfo-details-v1:1.20.3
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 9080

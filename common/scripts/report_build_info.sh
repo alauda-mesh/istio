@@ -21,6 +21,8 @@
 #   See the License for the specific language governing permissions and
 #   limitations under the License.
 
+# Modified by Alauda, 2026-07-24: let GIT_DESCRIBE_TAG be set from the environment.
+
 if BUILD_GIT_REVISION=$(git rev-parse HEAD 2> /dev/null); then
   if [[ -z "${IGNORE_DIRTY_TREE}" ]] && [[ -n "$(git status --porcelain 2>/dev/null)" ]]; then
     BUILD_GIT_REVISION=${BUILD_GIT_REVISION}"-dirty"

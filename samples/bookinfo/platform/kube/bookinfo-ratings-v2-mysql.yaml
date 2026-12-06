@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 # Copyright Istio Authors
 #
 #   Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,7 +34,7 @@ spec:
     spec:
       containers:
       - name: ratings
-        image: registry.istio.io/release/examples-bookinfo-ratings-v2:1.20.3
+        image: docker.io/istio/examples-bookinfo-ratings-v2:1.20.3
         imagePullPolicy: IfNotPresent
         env:
           # ratings-v2 will use mongodb as the default db backend.

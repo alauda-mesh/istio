@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 ##################################################################################################
 # Productpage services
 ##################################################################################################
@@ -48,7 +49,7 @@ spec:
       serviceAccountName: bookinfo-productpage
       containers:
       - name: productpage
-        image: registry.istio.io/release/examples-bookinfo-productpage-v1:1.18.0
+        image: docker.io/istio/examples-bookinfo-productpage-v1:1.18.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 9080

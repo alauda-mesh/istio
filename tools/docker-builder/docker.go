@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-07-24: skip the default variant of the app images, like distroless.
+
 package main
 
 import (

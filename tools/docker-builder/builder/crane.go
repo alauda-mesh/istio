@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-01: pull base images with registry credentials.
+
 package builder
 
 import (

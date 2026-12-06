@@ -1,3 +1,4 @@
+{{/* Modified by Alauda, 2026-11-09: downstream configuration. */}}
 {{- if or (eq .Values.global.resourceScope "all") (eq .Values.global.resourceScope "namespace") }}
 kind: ConfigMap
 apiVersion: v1

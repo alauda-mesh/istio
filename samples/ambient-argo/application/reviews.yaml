@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 ##################################################################################################
 # Reviews service
 ##################################################################################################
@@ -44,7 +45,7 @@ spec:
       serviceAccountName: bookinfo-reviews
       containers:
       - name: reviews
-        image: registry.istio.io/release/examples-bookinfo-reviews-v1:1.18.0
+        image: docker.io/istio/examples-bookinfo-reviews-v1:1.18.0
         imagePullPolicy: IfNotPresent
         env:
         - name: LOG_DIR
@@ -84,7 +85,7 @@ spec:
       serviceAccountName: bookinfo-reviews
       containers:
       - name: reviews
-        image: registry.istio.io/release/examples-bookinfo-reviews-v2:1.18.0
+        image: docker.io/istio/examples-bookinfo-reviews-v2:1.18.0
         imagePullPolicy: IfNotPresent
         env:
         - name: LOG_DIR
@@ -124,7 +125,7 @@ spec:
       serviceAccountName: bookinfo-reviews
       containers:
       - name: reviews
-        image: registry.istio.io/release/examples-bookinfo-reviews-v3:1.18.0
+        image: docker.io/istio/examples-bookinfo-reviews-v3:1.18.0
         imagePullPolicy: IfNotPresent
         env:
         - name: LOG_DIR

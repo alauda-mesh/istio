@@ -14,6 +14,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: backport upstream istio/istio#62164 (fix go vet format errors reported with the go 1.26 directive).
+
 package api
 
 import (
@@ -541,7 +543,7 @@ func TestGRPCCountMetrics(t *testing.T) {
 			// Metrics to be queried and tested
 			metrics := []string{"istio_request_messages_total", "istio_response_messages_total"}
 			for _, metric := range metrics {
-				t.NewSubTestf(metric).Run(func(t framework.TestContext) {
+				t.NewSubTest(metric).Run(func(t framework.TestContext) {
 					t.Cleanup(func() {
 						if t.Failed() {
 							util.PromDump(t.Clusters().Default(), promInst, prometheus.Query{Metric: metric})

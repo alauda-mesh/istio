@@ -14,6 +14,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: backport upstream istio/istio#62164 (fix go vet format errors reported with the go 1.26 directive).
+
 package multiplecontrolplanes
 
 import (
@@ -264,7 +266,7 @@ func TestCustomResourceScoping(t *testing.T) {
 				},
 			}
 			for _, tc := range testCases {
-				t.NewSubTestf(tc.name).Run(func(t framework.TestContext) {
+				t.NewSubTest(tc.name).Run(func(t framework.TestContext) {
 					tc.from[0].CallOrFail(t, echo.CallOptions{
 						Address: apps1.External.All[0].Address(),
 						HTTP: echo.HTTP{

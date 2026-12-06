@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-11-09: downstream changes recorded in alauda/README.md.
+
 syntax = 'proto3';
 
 package istio.operator.v1alpha1;

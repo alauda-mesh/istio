@@ -5,6 +5,8 @@ ARG BASE_DISTRIBUTION=debug
 ARG BASE_VERSION=latest
 ARG ISTIO_BASE_REGISTRY=registry.istio.io/release
 
+# Modified by Alauda, 2026-11-12: include the license notices (Istio, third-party dependencies) in the operand image.
+
 # The following section is used as base image if BASE_DISTRIBUTION=debug
 FROM ${ISTIO_BASE_REGISTRY}/base:${BASE_VERSION} AS debug
 
@@ -32,6 +34,8 @@ ENV ISTIO_META_ISTIO_PROXY_SHA=$proxy_version
 
 ARG TARGETARCH
 COPY ${TARGETARCH:-amd64}/pilot-agent /usr/local/bin/pilot-agent
+# Assembled by alauda/ci/prepare-licenses.sh
+COPY licenses/ /licenses/
 
 # The pilot-agent will bootstrap Envoy.
 ENTRYPOINT ["/usr/local/bin/pilot-agent"]

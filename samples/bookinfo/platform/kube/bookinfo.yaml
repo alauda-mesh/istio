@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: downstream configuration.
 # Copyright Istio Authors
 #
 #   Licensed under the Apache License, Version 2.0 (the "License");
@@ -72,7 +73,7 @@ spec:
       serviceAccountName: bookinfo-details
       containers:
       - name: details
-        image: registry.istio.io/release/examples-bookinfo-details-v1:1.20.3
+        image: docker.io/istio/examples-bookinfo-details-v1:1.20.3
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
@@ -151,7 +152,7 @@ spec:
       serviceAccountName: bookinfo-ratings
       containers:
       - name: ratings
-        image: registry.istio.io/release/examples-bookinfo-ratings-v1:1.20.3
+        image: docker.io/istio/examples-bookinfo-ratings-v1:1.20.3
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
@@ -230,7 +231,7 @@ spec:
       serviceAccountName: bookinfo-reviews
       containers:
       - name: reviews
-        image: registry.istio.io/release/examples-bookinfo-reviews-v1:1.20.3
+        image: docker.io/istio/examples-bookinfo-reviews-v1:1.20.3
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
@@ -278,7 +279,7 @@ spec:
       serviceAccountName: bookinfo-reviews
       containers:
       - name: reviews
-        image: registry.istio.io/release/examples-bookinfo-reviews-v2:1.20.3
+        image: docker.io/istio/examples-bookinfo-reviews-v2:1.20.3
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
@@ -326,7 +327,7 @@ spec:
       serviceAccountName: bookinfo-reviews
       containers:
       - name: reviews
-        image: registry.istio.io/release/examples-bookinfo-reviews-v3:1.20.3
+        image: docker.io/istio/examples-bookinfo-reviews-v3:1.20.3
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
@@ -402,7 +403,7 @@ spec:
       serviceAccountName: bookinfo-productpage
       containers:
       - name: productpage
-        image: registry.istio.io/release/examples-bookinfo-productpage-v1:1.20.3
+        image: docker.io/istio/examples-bookinfo-productpage-v1:1.20.3
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false

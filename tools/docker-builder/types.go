@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-07-24: the default variant is an alias for distroless.
+
 package main
 
 import (

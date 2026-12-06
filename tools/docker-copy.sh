@@ -14,6 +14,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Alauda, 2026-07-24: overwrite existing files when copying into the build context.
+
 INPUTS=("${@}")
 TARGET_ARCH=${TARGET_ARCH:-amd64}
 DOCKER_WORKING_DIR=${INPUTS[${#INPUTS[@]}-1]}

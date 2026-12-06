@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: backport upstream istio/istio#62164 (fix go vet format errors reported with the go 1.26 directive).
+
 package kube
 
 import (
@@ -193,7 +195,7 @@ func TestServiceConversion(t *testing.T) {
 
 	ips := service.ClusterVIPs.GetAddressesFor(clusterID)
 	if len(ips) != 1 {
-		t.Fatalf("number of ips incorrect => %q, want 1", len(ips))
+		t.Fatalf("number of ips incorrect => %d, want 1", len(ips))
 	}
 
 	if ips[0] != ip {

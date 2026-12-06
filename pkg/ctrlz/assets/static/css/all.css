@@ -1,3 +1,4 @@
+/* Modified by Alauda, 2026-11-09: neutral service mesh icon size and trademark notice styles, see below. */
 @media screen {
     h1:before, h2:before, h3:before, h4:before {
         display: block;
@@ -440,9 +441,9 @@ header .navbar .logo {
     fill: #fff
 }
 
-header .navbar .logo circle {
-    fill: #466BB0;
-    stroke: #fff
+/* Modified by Alauda, 2026-11-09: size the neutral service mesh icon. */
+header .navbar .logo img {
+    width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -1099,4 +1100,21 @@ figcaption {
 p.last-refresh {
     font-style: italic;
     font-size: 80%;
+}
+
+/* Modified by Alauda, 2026-11-09: compact, collapsible trademark notice. */
+.trademark-notices {
+    margin: 1rem auto;
+    max-width: 960px;
+    padding: 0 1rem;
+    color: #666;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+.trademark-notices summary { cursor: pointer; }
+.trademark-notices p { margin: .5rem 0 0; }
+.trademark-notices-print { display: none; }
+@media print {
+    .trademark-notices details { display: none; }
+    .trademark-notices-print { display: block; }
 }

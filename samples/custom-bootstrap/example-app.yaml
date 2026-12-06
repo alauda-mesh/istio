@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -21,7 +22,7 @@ spec:
     spec:
       containers:
         - name: helloworld
-          image: registry.istio.io/release/examples-helloworld-v1
+          image: docker.io/istio/examples-helloworld-v1
           resources:
             requests:
               cpu: "100m"

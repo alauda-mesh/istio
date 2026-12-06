@@ -1,3 +1,4 @@
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 apiVersion: v1
 kind: Service
 metadata:
@@ -29,7 +30,7 @@ spec:
     spec:
       containers:
       - name: liveness-http
-        image: registry.istio.io/release/health:example
+        image: docker.io/istio/health:example
         ports:
         - containerPort: 8001
         livenessProbe:

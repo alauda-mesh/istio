@@ -1,3 +1,4 @@
+<!-- Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio. -->
 # Bookinfo Sample
 
 See <https://istio.io/docs/examples/bookinfo/>.
@@ -8,7 +9,7 @@ See <https://istio.io/docs/examples/bookinfo/>.
 
 ```bash
 # This defines the docker hub to use when running integration tests and building docker images
-# eg: HUB="registry.istio.io/release", HUB="registry.istio.io/testing"
+# eg: HUB="docker.io/istio", HUB="registry.istio.io/testing"
 export HUB="docker.io/$USER"
 
 # This defines the docker tag to use when running integration tests and

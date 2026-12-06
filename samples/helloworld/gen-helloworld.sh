@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Alauda, 2026-12-06: pull the sample images from docker.io/istio.
 #
 # Copyright Istio Authors
 #
@@ -100,7 +101,7 @@ spec:
         env:
         - name: SERVICE_VERSION
           value: ${SERVICE_VERSION}
-        image: registry.istio.io/release/examples-helloworld-v1
+        image: docker.io/istio/examples-helloworld-v1
         resources:
           requests:
             cpu: "100m"

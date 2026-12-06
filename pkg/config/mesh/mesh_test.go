@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: backport upstream istio/istio#62164 (fix go vet format errors reported with the go 1.26 directive).
+
 package mesh_test
 
 import (
@@ -53,7 +55,7 @@ func TestApplyProxyConfig(t *testing.T) {
 			t.Fatalf("expected discoveryAddress: %q, got %q", defaultDiscovery, mc.DefaultConfig.DiscoveryAddress)
 		}
 		if mc.DefaultConfig.DrainDuration.Seconds != 5 {
-			t.Fatalf("expected drainDuration: 5s, got %q", mc.DefaultConfig.DrainDuration.Seconds)
+			t.Fatalf("expected drainDuration: 5s, got %ds", mc.DefaultConfig.DrainDuration.Seconds)
 		}
 	})
 
