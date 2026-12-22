@@ -1,7 +1,7 @@
+# Modified by Alauda, 2026-12-08: drop the unused Flask-Bootstrap (it pulls in the LGPL-licensed dominate).
 requests
 flask
 flask_json
-flask_bootstrap
 json2html
 simplejson
 gevent
